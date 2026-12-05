@@ -9,6 +9,7 @@
 	"changelog": "@changesets/cli/changelog",
 	"commit": false,
 	"fixed": [["standard-log", "standard-log-color", "standard-log-remote", "standard-log-syslog"]],
+	"format": false,
 	"ignore": [],
 	"linked": [],
 	"updateInternalDependencies": "patch"

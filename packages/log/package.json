@@ -81,7 +81,7 @@
 		"assertron": "^11.7.2",
 		"depcheck": "^1.4.3",
 		"dirname-filename-esm": "^1.1.1",
-		"ramda": "^0.32.0",
+		"ramda": "^0.33.0",
 		"rimraf": "^6.0.0",
 		"tsdown": "^0.23.0",
 		"type-plus": "8.0.2",

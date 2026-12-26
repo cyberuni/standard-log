@@ -1,0 +1,76 @@
+---
+title: standard-log
+description: A logging library with isolated log systems, log levels and pluggable reporters.
+template: splash
+hero:
+  tagline: Named loggers, log levels, and reporters you choose. Keep them in your own log system or use the global one.
+  actions:
+    - text: API reference
+      link: /standard-log/reference/
+      icon: right-arrow
+    - text: Behavior and limits
+      link: /standard-log/behavior/
+      icon: document
+      variant: minimal
+---
+
+## What it does
+
+You create a log system with `createStandardLog()`, ask it for a logger by name, and log with one of ten levels.
+Each message goes to the reporters of that system. The default reporter writes to the console.
+
+```ts
+import { createStandardLog } from 'standard-log'
+
+const sl = createStandardLog()
+const log = sl.getLogger('my-app')
+
+log.info('server started') // prints: server started
+log.debug('not printed: the default level is info')
+```
+
+Swap the reporter to keep the logs somewhere else. A memory reporter keeps them in an array.
+
+```ts
+import { createMemoryLogReporter, createStandardLog, logLevels } from 'standard-log'
+
+const memory = createMemoryLogReporter()
+const sl = createStandardLog({ reporters: [memory], logLevel: logLevels.debug })
+
+sl.getLogger('db').debug('connected in', 12, 'ms')
+
+console.log(memory.getLogMessagesWithIdAndLevel()) // => [ 'db (DEBUG) connected in 12 ms' ]
+```
+
+## Do you need it?
+
+It fits when:
+
+- a library or a part of an application needs its own loggers, level and reporters,
+- you want tests to read what was logged,
+- you want to send the same log call to more than one place.
+
+It is the wrong tool when:
+
+- you need a ready-made file or remote transport. These packages have no file reporter, and
+  [standard-log-remote](/standard-log/remote/) cannot be imported in its current version.
+- you expect level, logger name and time on every console line. The default console output is your arguments only.
+  [standard-log-color](/standard-log/color/) adds the name, or you write a formatter.
+
+## Install
+
+```sh
+npm install standard-log
+```
+
+The package ships ES modules, CommonJS and TypeScript types.
+For a page without a bundler, `dist/standard-log.iife.js` defines a global `StandardLog`.
+
+## Packages
+
+| Package | Use it for |
+| --- | --- |
+| `standard-log` | loggers, levels, the console and memory reporters, test helpers |
+| [`standard-log-color`](/standard-log/color/) | a console reporter that colors the logger name |
+| [`standard-log-syslog`](/standard-log/syslog/) | formatting an entry as a syslog line |
+| [`standard-log-remote`](/standard-log/remote/) | sending logs over HTTP; version 13.3.3 exports nothing |

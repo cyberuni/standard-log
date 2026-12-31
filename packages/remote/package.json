@@ -1,6 +1,6 @@
 {
 	"name": "standard-log-remote",
-	"version": "13.3.3",
+	"version": "13.3.4",
 	"description": "remote logging for `standard-log`",
 	"homepage": "https://cyberuni.github.io/standard-log/remote/",
 	"bugs": {

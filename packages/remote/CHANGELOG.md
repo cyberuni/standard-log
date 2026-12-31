@@ -1,5 +1,11 @@
 # standard-log-remote
 
+## 13.3.4
+
+### Patch Changes
+
+- 41041b2: Point the package `homepage` at the new website, https://cyberuni.github.io/standard-log/.
+
 ## 13.3.3
 
 ### Patch Changes
